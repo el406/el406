@@ -47,7 +47,20 @@ lsp_zero.extend_lspconfig({
   sign_text = false,
   lsp_attach = lsp_attach,
   capabilities = require('cmp_nvim_lsp').default_capabilities(),
+
+
+  vim.keymap.set('n', '<leader>ee', function()
+    vim.diagnostic.open_float(nil, {
+      focus = false,
+      scope = "buffer",
+      border = "single",
+      source = "always",
+      severity_sort = true,
+    })
+  end, opts)
 })
+
+vim.keymap.set('n', '<leader>EE', vim.diagnostic.setqflist, opts)
 
 require'lspconfig'.pyright.setup{}
 
@@ -82,10 +95,6 @@ cmp.setup({
       vim.snippet.expand(args.body)
     end,
   }
-})
+}) 
 
--- color customization
 
-vim.api.nvim_set_hl(0, "Pmenu", { bg = "#282a36", fg = "#f8f8f2" }) 
-vim.api.nvim_set_hl(0, "PmenuSel", { bg = "#6272a4", fg = "#f8f8f2" }) 
-vim.api.nvim_set_hl(0, "CmpItemKind", { fg = "#8be9fd" }) 
