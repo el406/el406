@@ -1,6 +1,5 @@
 
 vim.pack.add({{src = "https://github.com/VonHeikemen/lsp-zero.nvim.git"}})
-
 -- lsp support
 vim.pack.add({{src = "https://github.com/neovim/nvim-lspconfig.git"},
 {src = "https://github.com/mason-org/mason.nvim"},
@@ -14,6 +13,16 @@ vim.pack.add({{src = "https://github.com/hrsh7th/nvim-cmp.git"},
 -- snippets
 vim.pack.add({{src = "https://github.com/L3MON4D3/LuaSnip.git"},{src = "https://github.com/rafamadriz/friendly-snippets.git"}})
 
+
+-- esp32 specific
+vim.pack.add({{src = "https://github.com/Aietes/esp32.nvim.git"}})
+
+
+-- uiua 
+vim.pack.add({{src = "https://github.com/Apeiros-46B/uiua.vim.git"}})
+
+-- FreeFEM
+vim.pack.add({{src = "https://github.com/FreeFem/FreeFem-parser-vim.git"}})
 
 
 
@@ -51,7 +60,7 @@ lsp_zero.extend_lspconfig({
 
   vim.keymap.set('n', '<leader>ee', function()
     vim.diagnostic.open_float(nil, {
-      focus = false,
+      focus = true,
       scope = "buffer",
       border = "single",
       source = "always",
@@ -67,6 +76,25 @@ require'lspconfig'.pyright.setup{}
 require'lspconfig'.clangd.setup{
 cmd = {'clangd', '--background-index', '--clang-tidy', '--log=verbose'},
 }
+
+
+
+--local my_arduino_fqbn = {
+--    ["/home/spade/codestuff/projects/arduino"] = "arduino:avr:nano",
+--    ["/home/spade/codestuff/projects/esp32"] = "esp32:esp32:esp32",
+--}
+--
+
+require'lspconfig'.arduino_language_server.setup {
+        cmd = {
+            "arduino-language-server",
+            "-clangd", 'usr/bin/clangd',
+            "-cli","/home/spade/snap/bin/arduino-cli",
+            "-cli-config","/home/spade/snap/arduino-cli/current/.arduino15/arduino-cli.yaml",
+            "-fqbn","arduino:avr:nano"}
+}
+
+
 ---
 -- Autocompletion setup
 ---
